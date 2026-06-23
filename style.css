@@ -1,0 +1,181 @@
+/* =============================================
+   AJ BRIAN C. GUTIERREZ — Portfolio Stylesheet
+   Theme: Dark Tech / Future Web Developer
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+/* ── Tokens ── */
+:root {
+  --bg:         #0A0F1E;
+  --bg-card:    #111827;
+  --accent:     #00E5FF;
+  --accent-dim: #0097a7;
+  --purple:     #7C3AED;
+  --text:       #E8EAF6;
+  --muted:      #6B7280;
+  --border:     #1F2D45;
+
+  --font-display: 'Space Mono', monospace;
+  --font-body:    'Space Grotesk', sans-serif;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Base ── */
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.7;
+  min-height: 100vh;
+
+  /* Signature: subtle dot-grid background */
+  background-image:
+    radial-gradient(circle, #1a2340 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ── Page wrapper ── */
+.page-wrapper {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 5rem;
+}
+
+/* ── Hero ── */
+.hero {
+  padding: 4rem 0 3.5rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 3rem;
+  position: relative;
+}
+
+/* Decorative top-left bracket */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 1.5rem;
+  left: -0.5rem;
+  font-family: var(--font-display);
+  font-size: 5rem;
+  color: var(--border);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 5vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  line-height: 1.15;
+  /* Signature: blinking cursor */
+  display: inline;
+}
+
+/* Blinking cursor after the name */
+.hero h1::after {
+  content: '_';
+  color: var(--accent);
+  animation: blink 1.1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+.hero h2 {
+  font-family: var(--font-display);
+  font-size: clamp(0.75rem, 2.5vw, 0.9rem);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--purple);
+  margin-top: 1rem;
+  margin-bottom: 0;
+}
+
+/* Label pill before h2 */
+.hero h2::before {
+  content: ' ';
+  color: var(--muted);
+}
+
+.hero p {
+  margin-top: 1.25rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ── Content blocks ── */
+.content-block {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  padding: 2rem 2rem 1.75rem;
+  margin-bottom: 1.75rem;
+  transition: border-left-color 0.25s ease;
+}
+
+.content-block:hover {
+  border-left-color: var(--purple);
+}
+
+.content-block h3 {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.content-block h3::before {
+  content: '> ';
+  color: var(--muted);
+}
+
+.content-block p {
+  font-size: 0.97rem;
+  color: #C5CAE9;
+  max-width: 62ch;
+}
+
+/* ── Goals list ── */
+.content-block li {
+  list-style: none;
+  position: relative;
+  padding-left: 1.5rem;
+  margin-bottom: 0.7rem;
+  font-size: 0.97rem;
+  color: #C5CAE9;
+}
+
+.content-block li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-family: var(--font-display);
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .hero h1::after { animation: none; opacity: 1; }
+  html { scroll-behavior: auto; }
+}
+
+/* ── Mobile ── */
+@media (max-width: 480px) {
+  .page-wrapper { padding: 2rem 1.25rem 4rem; }
+  .content-block { padding: 1.5rem 1.25rem; }
+  .hero::before { display: none; }
+}
